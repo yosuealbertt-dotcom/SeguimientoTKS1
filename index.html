@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Tickets</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Sistema de Seguimiento de Tickets</h1>
+</header>
+
+<section>
+    <label>Rol:</label>
+    <select id="rol" onchange="renderTickets()">
+        <option value="usuario">Usuario</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <button onclick="mostrarFormulario()">Nuevo Ticket</button>
+</section>
+
+<section id="contadores">
+    <span id="cPendiente">Pendientes: 0</span> |
+    <span id="cObservado">Observados: 0</span> |
+    <span id="cResuelto">Resueltos: 0</span>
+</section>
+
+<section id="formulario" style="display:none">
+    <h2>Crear Ticket</h2>
+    <input type="text" id="numero" placeholder="Número de Ticket">
+    <input type="text" id="codigo" placeholder="Código de Servicio">
+    
+    <select id="usuario">
+        <option value="">Seleccionar usuario</option>
+        <option>Yosue</option>
+        <option>Saleth</option>
+        <option>Rodrigo</option>
+        <option>Cristian</option>
+        <option>Sandra</option>
+        <option>Liliana</option>
+        <option>Rosario</option>
+        <option>Veida</option>
+        <option>Ruddy</option>
+        <option>Rilda</option>
+        <option>Jose Fernando</option>
+        <option>Marcos</option>
+        <option>Karen</option>
+    </select>
+
+    <textarea id="descripcion" placeholder="Descripción del problema"></textarea>
+    <input type="tel" id="telefono" placeholder="Teléfono">
+    <button onclick="crearTicket()">Guardar Ticket</button>
+</section>
+
+<section>
+    <h2>Buscar Tickets</h2>
+
+    <input type="text" id="buscarCodigo" placeholder="Código de servicio">
+
+    <select id="buscarEstado">
+        <option value="">Todos los estados</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="Observado">Observado</option>
+        <option value="Resuelto">Resuelto</option>
+    </select>
+
+    <select id="buscarUsuario">
+        <option value="">Todos los usuarios</option>
+        <option>Yosue</option>
+        <option>Saleth</option>
+        <option>Rodrigo</option>
+        <option>Cristian</option>
+        <option>Sandra</option>
+        <option>Liliana</option>
+        <option>Rosario</option>
+        <option>Veida</option>
+        <option>Ruddy</option>
+        <option>Rilda</option>
+        <option>Jose Fernando</option>
+        <option>Marcos</option>
+        <option>Karen</option>
+    </select>
+
+    <label>Desde</label>
+    <input type="date" id="fechaInicio">
+
+    <label>Hasta</label>
+    <input type="date" id="fechaFin">
+
+    <button onclick="renderTickets()">Buscar</button>
+    <button onclick="limpiarFiltros()">Limpiar</button>
+</section>
+
+<section>
+    <button onclick="verTab('todos')">Todos</button>
+    <button onclick="verTab('Pendiente')">Pendientes</button>
+    <button onclick="verTab('Observado')">Observados</button>
+    <button onclick="verTab('Resuelto')">Resueltos</button>
+</section>
+
+<section>
+    <h2>Tickets</h2>
+    <div id="listaTickets"></div>
+</section>
+
+<section>
+    <h2>⚠ Tickets para Revisar (+3 horas)</h2>
+    <div id="ticketsRevisar"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
+

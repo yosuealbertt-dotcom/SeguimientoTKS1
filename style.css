@@ -1,0 +1,101 @@
+/* ===== RESET BÁSICO ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(120deg, #f0f4f8, #e6ebf1);
+    color: #1f2937;
+    padding: 20px;
+}
+
+header {
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+header h1 { font-size: 24px; text-align: center; }
+
+section {
+    background: white;
+    padding: 18px;
+    margin-top: 16px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea { resize: vertical; min-height: 80px; }
+
+button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    background: #2563eb;
+    color: white;
+    margin-top: 10px;
+    margin-right: 5px;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+
+button:hover { background: #1e40af; transform: translateY(-1px); box-shadow: 0 6px 14px rgba(0,0,0,0.15); }
+button:active { transform: translateY(0); }
+
+#contadores { display: flex; justify-content: space-around; text-align: center; background: #f9fafb; font-weight: bold; }
+#cPendiente { color: #d97706; }
+#cObservado { color: #dc2626; }
+#cResuelto { color: #16a34a; }
+
+section button[onclick^="verTab"] { background: #e5e7eb; color: #374151; }
+section button[onclick^="verTab"]:hover { background: #dbeafe; color: #1e40af; }
+
+.ticket {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 15px;
+    border-left: 6px solid gray;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ticket:hover { transform: scale(1.01); box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
+
+.Pendiente { border-color: #f59e0b; }
+.Observado { border-color: #ef4444; }
+.Resuelto { border-color: #22c55e; opacity: 0.9; }
+
+.revisar { background: #fff7ed; }
+.alerta { animation: parpadeo 1.2s infinite; }
+@keyframes parpadeo { 0% { box-shadow:0 0 0 rgba(245,158,11,0); } 50% { box-shadow:0 0 15px rgba(245,158,11,0.6); } 100% { box-shadow:0 0 0 rgba(245,158,11,0); } }
+
+.hora { font-size: 12px; color: #6b7280; margin-top: 6px; }
+
+#ticketsRevisar .ticket { border-left-width: 8px; }
+
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    #contadores { flex-direction: column; gap: 10px; }
+    header h1 { font-size: 20px; }
+}
+
